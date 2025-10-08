@@ -1,0 +1,2 @@
+CREATE DATABASE Gamatron_Zona_Staging;
+USE Gamatron_Zona_Staging

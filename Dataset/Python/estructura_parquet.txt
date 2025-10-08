@@ -1,0 +1,66 @@
+Archivo analizado: Combined_Flights_2018.parquet
+
+=== ESTRUCTURA DE COLUMNAS ===
+Columna                                  | Tipo de dato    | Longitud máxima (si texto)
+------------------------------------------------------------------------------------------
+FlightDate                               | datetime64[us]  | 
+Airline                                  | object          | 41
+Origin                                   | object          | 3
+Dest                                     | object          | 3
+Cancelled                                | bool            | 
+Diverted                                 | bool            | 
+CRSDepTime                               | int64           | 
+DepTime                                  | float64         | 
+DepDelayMinutes                          | float64         | 
+DepDelay                                 | float64         | 
+ArrTime                                  | float64         | 
+ArrDelayMinutes                          | float64         | 
+AirTime                                  | float64         | 
+CRSElapsedTime                           | float64         | 
+ActualElapsedTime                        | float64         | 
+Distance                                 | float64         | 
+Year                                     | int64           | 
+Quarter                                  | int64           | 
+Month                                    | int64           | 
+DayofMonth                               | int64           | 
+DayOfWeek                                | int64           | 
+Marketing_Airline_Network                | object          | 2
+Operated_or_Branded_Code_Share_Partners  | object          | 12
+DOT_ID_Marketing_Airline                 | int64           | 
+IATA_Code_Marketing_Airline              | object          | 2
+Flight_Number_Marketing_Airline          | int64           | 
+Operating_Airline                        | object          | 2
+DOT_ID_Operating_Airline                 | int64           | 
+IATA_Code_Operating_Airline              | object          | 2
+Tail_Number                              | object          | 6
+Flight_Number_Operating_Airline          | int64           | 
+OriginAirportID                          | int64           | 
+OriginAirportSeqID                       | int64           | 
+OriginCityMarketID                       | int64           | 
+OriginCityName                           | object          | 34
+OriginState                              | object          | 2
+OriginStateFips                          | int64           | 
+OriginStateName                          | object          | 46
+OriginWac                                | int64           | 
+DestAirportID                            | int64           | 
+DestAirportSeqID                         | int64           | 
+DestCityMarketID                         | int64           | 
+DestCityName                             | object          | 34
+DestState                                | object          | 2
+DestStateFips                            | int64           | 
+DestStateName                            | object          | 46
+DestWac                                  | int64           | 
+DepDel15                                 | float64         | 
+DepartureDelayGroups                     | float64         | 
+DepTimeBlk                               | object          | 9
+TaxiOut                                  | float64         | 
+WheelsOff                                | float64         | 
+WheelsOn                                 | float64         | 
+TaxiIn                                   | float64         | 
+CRSArrTime                               | int64           | 
+ArrDelay                                 | float64         | 
+ArrDel15                                 | float64         | 
+ArrivalDelayGroups                       | float64         | 
+ArrTimeBlk                               | object          | 9
+DistanceGroup                            | int64           | 
+DivAirportLandings                       | float64         | 
