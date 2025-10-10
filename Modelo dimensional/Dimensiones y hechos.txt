@@ -1,0 +1,96 @@
+DimFecha
+DimHora
+DimAerolinea
+DimVuelo
+DimAeropuertoOrigen
+DimAeropuertoDestino
+
+factVuelo
+
+
+*******************************************************************
+DimAerolinea (información de la compañía aérea)
+aerolinea
+aerolinea_mkt_iata
+aerolinea_mkt_dot_id
+socios_codcomp
+*
+
+Hay dos tipos de aerolineas, por lo que hay que diseñar dos relaciones entre la tabla de hechos y la dimension de aerolinea
+
+Aerollinea Marketing
+Para la relación Marketing → DimAerolinea: usar aerolinea_mkt (IATA).
+aerolinea_operadora solo sirve como etiqueta/texto.
+
+Aerolinea Operadora
+Para la relación Operadora → DimAerolinea: usar aerolinea_op_iata.
+Fallback si falta aerolinea_op_iata: aerolinea_op_dot_id.
+***********************************************************************************
+
+***********************************************************************************
+DimVuelo (designador comercial del vuelo) información del vuelo comercial
+
+vuelo_mkt_numero	Número de vuelo comercializado (identifica el itinerario).
+vuelo_op_numero	        Número de vuelo operacional.
+matricula_avion	        Matrícula del avion (identificador único del activo).
+
+hora_prog_salida_hhmm	Hora programada de salida (HHMM).
+hora_prog_llegada_hhmm	Hora programada de llegada (HHMM).
+
+
+bloque_hora_salida	Rango horario de la salida programada.
+bloque_hora_llegada	Rango horario de la llegada programada.
+grupo_distancia	        Categoría de distancia del vuelo.
+***********************************************************************************
+
+
+***********************************************************************************
+DimAeropuertoOrigen
+
+origen,
+origen_airport_id,
+origen_city_market_id,
+origen_ciudad,
+origen_estado,
+origen_estado_fips,
+origen_estado_nombre,
+origen_wac
+**********************************************************************************
+
+
+**********************************************************************************
+DimAeropuertoDestino
+
+destino, 
+destino_airport_id,
+destino_city_market_id,
+destino_ciudad,
+destino_estado,
+destino_estado_fips,
+destino_estado_nombre,
+destino_wac
+**********************************************************************************
+
+
+**********************************************************************************
+factVuelo
+
+cancelado
+desviado                                           1 si el vuelo fue desviado, 0 si no
+aterrizajes_divertidos                             Número de aterrizajes alternos (0, 1, 2,...)
+retraso_salida_minutos                             0 si salió puntual o antes, valores positivos si salio despues (no guarda negativos)
+retraso_salida_min                                 Valores negativos si el vuelo despego antes y positivos si despego despues
+retraso_llegada_minutos                            0 si llego puntual o antes, valores positivos si llego con retraso (no guarda negativos)
+retraso_llegada_min                                Valores negativos si el vuelo llego antes y positivos si llego despues
+tiempo_real_vuelo_min                              Tiempo de operación del vuelo, equivalente a  taxi_salida_min + tiempo_en_aire_min + taxi_llegada_min                              
+tiempo_prog_vuelo_min                              Duración que se esperaba que el vuelo tomara, de acuerdo al horario publicado      
+taxi_salida_min                                    Este campo mide cuántos minutos el avión estuvo rodando en tierra antes de despegar
+taxi_llegada_min                                   Este campo mide cuántos minutos el avión estuvo rodando en tierra después de aterrizar
+distancia_millas                                   Distancia del vuelo
+tiempo_en_aire_min                                 Mide vuelo real en el aire
+**********************************************************************************
+
+
+
+
+
