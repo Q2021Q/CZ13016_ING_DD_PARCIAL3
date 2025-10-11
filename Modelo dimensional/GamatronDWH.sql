@@ -35,32 +35,23 @@ CREATE TABLE DimHora (
 
 -- DimAerolinea
 CREATE TABLE DimAerolinea (
-  aerolineaKey             BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  nombreAerolinea          VARCHAR(41) NOT NULL COMMENT 'source: Airline; original: aerolinea',
-  codigoIataMarketing      VARCHAR(6)  NOT NULL COMMENT 'source: IATA_Code_Marketing_Airline; original: aerolinea_mkt_iata',
-  dotIdAerolineaMarketing  INT         NOT NULL COMMENT 'source: DOT_ID_Marketing_Airline; original: aerolinea_mkt_dot_id',
-  sociosCodigoCompartido   VARCHAR(20) NOT NULL COMMENT 'source: Operated_or_Branded_Code_Share_Partners; original: socios_codcomp',
+  aerolineaKey      BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+  nombreAerolinea   VARCHAR(100) NOT NULL,
+  codigoAerolinea   VARCHAR(10) NOT NULL,
   PRIMARY KEY (aerolineaKey),
-  UNIQUE KEY uq_dimAerolinea_iata_dotid (codigoIataMarketing, dotIdAerolineaMarketing),
-  KEY ix_dimAerolinea_iata (codigoIataMarketing),
+  UNIQUE KEY uq_dimAerolinea_codigo (codigoAerolinea),
+  KEY ix_dimAerolinea_codigo (codigoAerolinea),
   KEY ix_dimAerolinea_nombre (nombreAerolinea)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- DimVuelo
 CREATE TABLE DimVuelo (
   vueloKey               BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
-  numeroVueloMarketing   MEDIUMINT      NOT NULL COMMENT 'source: Flight_Number_Marketing_Airline; original: vuelo_mkt_numero',
+  numeroVueloComercial   MEDIUMINT      NOT NULL COMMENT 'source: Flight_Number_Marketing_Airline; original: vuelo_mkt_numero',
   numeroVueloOperacional MEDIUMINT      NOT NULL COMMENT 'source: Flight_Number_Operating_Airline; original: vuelo_op_numero',
-  matriculaAvion         VARCHAR(30)    NOT NULL COMMENT 'source: Tail_Number; original: matricula_avion',
-  bloqueHoraSalida       VARCHAR(11)    NOT NULL COMMENT 'source: DepTimeBlk; original: bloque_hora_salida',
-  bloqueHoraLlegada      VARCHAR(11)    NOT NULL COMMENT 'source: ArrTimeBlk; original: bloque_hora_llegada',
-  grupoDistancia         TINYINT        NOT NULL COMMENT 'source: DistanceGroup (int); original: grupo_distancia',
   PRIMARY KEY (vueloKey),
-  KEY ix_dimVuelo_num_mkt (numeroVueloMarketing),
-  KEY ix_dimVuelo_num_op (numeroVueloOperacional),
-  KEY ix_dimVuelo_matricula (matriculaAvion),
-  KEY ix_dimVuelo_bloques (bloqueHoraSalida, bloqueHoraLlegada),
-  KEY ix_dimVuelo_grupoDist (grupoDistancia)
+  KEY ix_dimVuelo_num_mkt (numeroVueloComercial),
+  KEY ix_dimVuelo_num_op (numeroVueloOperacional)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- DimAeropuertoOrigen

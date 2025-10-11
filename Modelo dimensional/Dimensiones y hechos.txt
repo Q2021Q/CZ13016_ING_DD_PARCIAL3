@@ -10,13 +10,17 @@ factVuelo
 
 *******************************************************************
 DimAerolinea (información de la compañía aérea)
-aerolinea
-aerolinea_mkt_iata
-aerolinea_mkt_dot_id
-socios_codcomp
+codigoAerolinea
+nombreAerolinea
+
 *
 
 Hay dos tipos de aerolineas, por lo que hay que diseñar dos relaciones entre la tabla de hechos y la dimension de aerolinea
+
+Se utilizan para lookup
+aerolinea_mkt_iata
+aerolinea_mkt_dot_id
+socios_codcomp
 
 Aerollinea Marketing
 Para la relación Marketing → DimAerolinea: usar aerolinea_mkt (IATA).
@@ -28,14 +32,12 @@ Fallback si falta aerolinea_op_iata: aerolinea_op_dot_id.
 ***********************************************************************************
 
 ***********************************************************************************
+dimension degenerada en la fact o la dimension queda con 2 campos
 DimVuelo (designador comercial del vuelo) información del vuelo comercial
 
 vuelo_mkt_numero	Número de vuelo comercializado (identifica el itinerario).
 vuelo_op_numero	        Número de vuelo operacional.
 matricula_avion	        Matrícula del avion (identificador único del activo).
-
-hora_prog_salida_hhmm	Hora programada de salida (HHMM).
-hora_prog_llegada_hhmm	Hora programada de llegada (HHMM).
 
 
 bloque_hora_salida	Rango horario de la salida programada.
