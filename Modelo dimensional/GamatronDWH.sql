@@ -4,6 +4,7 @@
 CREATE DATABASE IF NOT EXISTS GamatronDataWareHouse;
 USE GamatronDataWareHouse;
 
+
 -- DimFecha
 CREATE TABLE DimFecha (
   fechaKey        INT          NOT NULL COMMENT 'original: fechaKey; source: calendario derivado (yyyymmdd)',
@@ -90,32 +91,34 @@ CREATE TABLE DimAeropuertoDestino (
   KEY ix_dimAeroDest_wac (wacDestino)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- FactVuelo (SIN particiones para compatibilidad)
+-- FactVuelo
 CREATE TABLE FactVuelo (
-  vueloKey              BIGINT UNSIGNED NOT NULL COMMENT 'FK -> DimVuelo',
-  aerolineaMarketingKey BIGINT UNSIGNED NOT NULL COMMENT 'FK -> DimAerolinea',
-  aerolineaOperadoraKey BIGINT UNSIGNED NOT NULL COMMENT 'FK -> DimAerolinea',
-  aeropuertoOrigenKey   BIGINT UNSIGNED NOT NULL COMMENT 'FK -> DimAeropuertoOrigen',
-  aeropuertoDestinoKey  BIGINT UNSIGNED NOT NULL COMMENT 'FK -> DimAeropuertoDestino',
-  fechaVueloKey         INT             NOT NULL COMMENT 'FK -> DimFecha',
-  horaSalidaKey         SMALLINT        NOT NULL COMMENT 'FK -> DimHora',
-  horaLlegadaKey        SMALLINT        NOT NULL COMMENT 'FK -> DimHora',
+  vueloKey                    BIGINT UNSIGNED NOT NULL COMMENT 'FK -> DimVuelo',
+  aerolineaMarketingKey       BIGINT UNSIGNED NOT NULL COMMENT 'FK -> DimAerolinea',
+  aerolineaOperadoraKey       BIGINT UNSIGNED NOT NULL COMMENT 'FK -> DimAerolinea',
+  aeropuertoOrigenKey         BIGINT UNSIGNED NOT NULL COMMENT 'FK -> DimAeropuertoOrigen',
+  aeropuertoDestinoKey        BIGINT UNSIGNED NOT NULL COMMENT 'FK -> DimAeropuertoDestino',
+  fechaVueloKey               INT             NOT NULL COMMENT 'FK -> DimFecha',
+  horaSalidaKey               SMALLINT        NOT NULL COMMENT 'FK -> DimHora',
+  horaLlegadaKey              SMALLINT        NOT NULL COMMENT 'FK -> DimHora',
+  horaSalidaProgramadaKey     SMALLINT        NOT NULL COMMENT 'FK -> DimHora',
+  horaLlegadaProgramadaKey    SMALLINT        NOT NULL COMMENT 'FK -> DimHora',
 
   cancelado             TINYINT         NOT NULL COMMENT 'original: cancelado; source: Cancelled; 1 si el vuelo fue cancelado, 0 si no',
   desviado              TINYINT         NOT NULL COMMENT 'original: desviado; source: Diverted; 1 si el vuelo fue desviado, 0 si no',
   aterrizajesDivertidos SMALLINT        NOT NULL COMMENT 'original: aterrizajes_divertidos; source: DivArrAirportLandings; número de aterrizajes alternos (0,1,2,...)',
 
-  retrasoSalidaMinutos  SMALLINT        NOT NULL COMMENT 'original: retraso_salida_minutos; source: DepDelayMinutes; 0 si salió puntual o antes, positivo si salió después',
-  retrasoSalidaMin      SMALLINT        NOT NULL COMMENT 'original: retraso_salida_min; source: DepDelay; negativo si despegó antes, positivo si despegó después',
-  retrasoLlegadaMinutos SMALLINT        NOT NULL COMMENT 'original: retraso_llegada_minutos; source: ArrDelayMinutes; 0 si llegó puntual o antes, positivo si llegó con retraso',
-  retrasoLlegadaMin     SMALLINT        NOT NULL COMMENT 'original: retraso_llegada_min; source: ArrDelay; negativo si llegó antes, positivo si llegó después',
+  retrasoSalidaMinutos  SMALLINT        NOT NULL  DEFAULT -999 COMMENT 'original: retraso_salida_minutos; source: DepDelayMinutes; 0 si salió puntual o antes, positivo si salió después',
+  retrasoSalidaMin      SMALLINT        NOT NULL  DEFAULT -999 COMMENT 'original: retraso_salida_min; source: DepDelay; negativo si despegó antes, positivo si despegó después',
+  retrasoLlegadaMinutos SMALLINT        NOT NULL  DEFAULT -999 COMMENT 'original: retraso_llegada_minutos; source: ArrDelayMinutes; 0 si llegó puntual o antes, positivo si llegó con retraso',
+  retrasoLlegadaMin     SMALLINT        NOT NULL  DEFAULT -999 COMMENT 'original: retraso_llegada_min; source: ArrDelay; negativo si llegó antes, positivo si llegó después',
 
-  tiempoRealVueloMin    SMALLINT        NOT NULL COMMENT 'original: tiempo_real_vuelo_min; source: ActualElapsedTime; tiempo total (taxi_salida + en_aire + taxi_llegada)',
-  tiempoProgVueloMin    SMALLINT        NOT NULL COMMENT 'original: tiempo_prog_vuelo_min; source: CRSElapsedTime; duración programada',
-  taxiSalidaMin         SMALLINT        NOT NULL COMMENT 'original: taxi_salida_min; source: TaxiOut; minutos en tierra antes del despegue',
-  taxiLlegadaMin        SMALLINT        NOT NULL COMMENT 'original: taxi_llegada_min; source: TaxiIn; minutos en tierra después del aterrizaje',
+  tiempoRealVueloMin    SMALLINT        NOT NULL  DEFAULT 0 COMMENT 'original: tiempo_real_vuelo_min; source: ActualElapsedTime; tiempo total (taxi_salida + en_aire + taxi_llegada)',
+  tiempoProgVueloMin    SMALLINT        NOT NULL  DEFAULT 0 COMMENT 'original: tiempo_prog_vuelo_min; source: CRSElapsedTime; duración programada',
+  taxiSalidaMin         SMALLINT        NOT NULL  DEFAULT -999 COMMENT 'original: taxi_salida_min; source: TaxiOut; minutos en tierra antes del despegue',
+  taxiLlegadaMin        SMALLINT        NOT NULL  DEFAULT -999 COMMENT 'original: taxi_llegada_min; source: TaxiIn; minutos en tierra después del aterrizaje',
   distanciaMillas       MEDIUMINT       NOT NULL COMMENT 'original: distancia_millas; source: Distance; distancia del vuelo en millas',
-  tiempoEnAireMin       SMALLINT        NOT NULL COMMENT 'original: tiempo_en_aire_min; source: AirTime; tiempo real en el aire',
+  tiempoEnAireMin       SMALLINT        NOT NULL  DEFAULT 0 COMMENT 'original: tiempo_en_aire_min; source: AirTime; tiempo real en el aire',
 
   KEY ix_factVuelo_fk_vuelo (vueloKey),
   KEY ix_factVuelo_fk_aeromkt (aerolineaMarketingKey),
@@ -147,5 +150,10 @@ CREATE TABLE FactVuelo (
   CONSTRAINT fk_factVuelo_dimHoraSalida
     FOREIGN KEY (horaSalidaKey) REFERENCES DimHora (horaKey),
   CONSTRAINT fk_factVuelo_dimHoraLlegada
-    FOREIGN KEY (horaLlegadaKey) REFERENCES DimHora (horaKey)
+    FOREIGN KEY (horaLlegadaKey) REFERENCES DimHora (horaKey),
+  CONSTRAINT fk_factVuelo_horaSalidaProgramadaKey
+    FOREIGN KEY (horaSalidaProgramadaKey) REFERENCES DimHora (horaKey),
+  CONSTRAINT fk_factVuelo_horaLlegadaProgramadaKey
+    FOREIGN KEY (horaLlegadaProgramadaKey) REFERENCES DimHora (horaKey)
+
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

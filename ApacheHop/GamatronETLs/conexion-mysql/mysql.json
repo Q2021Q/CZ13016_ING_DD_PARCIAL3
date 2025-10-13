@@ -1,0 +1,17 @@
+{
+    "config" : {
+        "variables" : [
+            { "name": "SRC_DB_HOST", "value": "localhost" },
+            { "name": "SRC_DB_PORT", "value": "3306" },
+            { "name": "SRC_DB_NAME", "value": "Gamatron_Zona_Staging" },
+            { "name": "SRC_DB_USER", "value": "root" },
+            { "name": "SRC_DB_PASS", "value": "root" },
+
+            { "name": "DWH_DB_HOST", "value": "localhost" },
+            { "name": "DWH_DB_PORT", "value": "3306" },
+            { "name": "DWH_DB_NAME", "value": "GamatronDataWareHouse" },
+            { "name": "DWH_DB_USER", "value": "root" },
+            { "name": "DWH_DB_PASS", "value": "root" }
+        ]
+    }
+}
